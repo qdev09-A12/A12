@@ -1,0 +1,165 @@
+/* =========================================
+   FILE: ai-avatar.css (CHỈ DÀNH RIÊNG CHO AI)
+   Sử dụng tiền tố qbot- để chống trùng lặp
+========================================= */
+
+#qbot-wrapper {
+    position: fixed; 
+    top: 20px; left: 20px;
+    width: 150px; height: 150px; 
+    z-index: 9999;
+    cursor: grab;
+    transition: opacity 0.5s ease;
+    user-select: none;
+    touch-action: none;
+    transform: scale(0.8);
+    transform-origin: top left;
+}
+#qbot-wrapper.dragging { cursor: grabbing; }
+#qbot-wrapper.fading { opacity: 0; pointer-events: none; }
+#qbot-wrapper.hidden-size { display: none !important; }
+
+/* 🟢 Ô THOẠI NẰM NGANG RỘNG RÃI */
+#qbot-speech-bubble {
+    position: absolute;
+    bottom: 110%; /* Nổi phía trên đầu AI */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px) scale(0.9);
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    width: max-content;
+    max-width: 280px; /* Rộng rãi hơn nhiều */
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 200;
+}
+#qbot-speech-bubble.show {
+    opacity: 1; visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+#qbot-speech-bubble::after {
+    content: ''; position: absolute; top: 100%; left: 50%;
+    margin-left: -10px; border-width: 10px; border-style: solid;
+    border-color: #ffffff transparent transparent transparent;
+}
+
+/* 🟢 CẤU TRÚC KHUÔN MẶT & TÓC */
+#qbot-character {
+    position: absolute; bottom: 0; left: 0; 
+    width: 100%; height: 100%;
+    --skin: #ffe0c2;
+    --hair: #764ba2;
+    --hair-dark: #5a3680;
+    transition: all 0.3s ease;
+}
+
+.qbot-head {
+    position: absolute; top: 30px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 85px; background: var(--skin);
+    border-radius: 35px 35px 40px 40px; z-index: 10;
+    box-shadow: inset -4px -4px 10px rgba(0,0,0,0.05);
+}
+
+/* Tóc */
+.qbot-hair-back {
+    position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 90px; background: var(--hair); 
+    border-radius: 45px; z-index: 1;
+}
+.qbot-hair-bangs { position: absolute; top: -5px; left: 0; width: 100%; height: 35px; z-index: 20; }
+.qbot-bang { position: absolute; background: var(--hair); border-radius: 10px; }
+.qbot-bang.mid { width: 35px; height: 35px; left: 50%; transform: translateX(-50%); border-radius: 0 0 20px 20px; }
+.qbot-bang.left { width: 30px; height: 40px; left: -2px; top: 0; transform: rotate(15deg); border-radius: 10px 0 10px 20px; }
+.qbot-bang.right { width: 30px; height: 40px; right: -2px; top: 0; transform: rotate(-15deg); border-radius: 0 10px 20px 10px; }
+.qbot-hair-side { position: absolute; top: 35px; width: 20px; height: 60px; background: var(--hair); z-index: 11; }
+.qbot-hair-side.left { left: -8px; border-radius: 15px 0 10px 15px; }
+.qbot-hair-side.right { right: -8px; border-radius: 0 15px 15px 10px; }
+
+/* Chi tiết mặt */
+.qbot-blush {
+    position: absolute; bottom: 25px; width: 14px; height: 7px;
+    background: rgba(255, 100, 100, 0.4); border-radius: 50%; z-index: 15;
+}
+.qbot-blush.left { left: 8px; }
+.qbot-blush.right { right: 8px; }
+.qbot-nose {
+    position: absolute; top: 48px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 2px; background: rgba(0,0,0,0.15); border-radius: 2px; z-index: 15;
+}
+
+/* Mắt và con ngươi */
+.qbot-eyes { position: absolute; top: 38px; left: 0; width: 100%; height: 20px; z-index: 15; }
+.qbot-eye {
+    position: absolute; width: 18px; height: 20px; background: #fff;
+    border-radius: 50%; overflow: hidden; border: 1px solid rgba(0,0,0,0.1);
+}
+.qbot-eye.left { left: 12px; }
+.qbot-eye.right { right: 12px; }
+
+.qbot-pupil {
+    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; background: #333; border-radius: 50%;
+    transition: left 0.5s ease-in-out; /* Hiệu ứng liếc chậm rãi */
+}
+.qbot-sparkle { position: absolute; top: 2px; left: 2px; width: 4px; height: 4px; background: #fff; border-radius: 50%; z-index: 10;}
+
+/* Mí mắt chớp */
+.qbot-eyelid {
+    position: absolute; left: 0; width: 100%; height: 0;
+    background: var(--skin); z-index: 11; transition: height 0.1s;
+}
+.qbot-eyelid.top { top: 0; }
+.qbot-eyelid.bottom { bottom: 0; }
+
+/* Miệng */
+.qbot-mouth {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 6px; z-index: 15; transition: all 0.4s ease;
+}
+.qbot-mouth-upper {
+    position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: #444; border-radius: 2px 2px 10px 10px; transition: all 0.4s ease;
+}
+
+/* Cơ thể & Tay */
+.qbot-body {
+    position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+    width: 55px; height: 40px; background: #667eea;
+    border-radius: 20px 20px 10px 10px; z-index: 5;
+}
+.qbot-collar { position: absolute; top: -2px; width: 18px; height: 10px; background: #fff; border-radius: 5px; }
+.qbot-collar.left { left: 8px; transform: rotate(25deg); }
+.qbot-collar.right { right: 8px; transform: rotate(-25deg); }
+.qbot-hands { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); width: 75px; height: 10px; z-index: 12; }
+.qbot-hand { position: absolute; width: 16px; height: 22px; background: var(--skin); border-radius: 10px; }
+.qbot-hand.left { left: 0; transform: rotate(15deg); }
+.qbot-hand.right { right: 0; transform: rotate(-15deg); }
+
+/* =========================================
+   HIỆU ỨNG: LIẾC MẮT, CHỚP MẮT, CƯỜI
+========================================= */
+/* Chớp mắt */
+#qbot-character.qbot-blink .qbot-eyelid.top { animation: qbot-blink-anim 4s infinite; }
+@keyframes qbot-blink-anim { 0%, 96%, 100% { height: 0; } 98% { height: 100%; } }
+
+/* Liếc mắt */
+#qbot-character.qbot-neutral .qbot-pupil { left: 50%; }
+#qbot-character.qbot-glance-left .qbot-pupil { left: 2px; transform: none; }
+#qbot-character.qbot-glance-right .qbot-pupil { left: 8px; transform: none; }
+
+/* Cười mỉm */
+#qbot-character.qbot-smile .qbot-mouth { width: 24px; height: 12px; bottom: 10px; }
+#qbot-character.qbot-smile .qbot-mouth-upper {
+    top: 2px; height: 100%; background: #ff4757; border-radius: 5px 5px 15px 15px;
+}
+
+/* Ánh sáng ban đêm cho AI mới */
+body.dark-theme #qbot-character { filter: drop-shadow(0 0 15px rgba(253, 224, 71, 0.5)); }

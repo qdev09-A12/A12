@@ -1,0 +1,198 @@
+/* =========================================
+   GIAO DIỆN SÁNG / TỐI & ÁNH SÁNG BAN ĐÊM
+========================================= */
+
+/* Nút bật/tắt Theme nằm cạnh nút Sidebar */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 75px; /* Cách nút menu 1 khoảng vừa đẹp */
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    color: #f39c12; /* Màu vàng mặt trời */
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.1);
+    z-index: 999999;
+    transition: all 0.5s ease;
+}
+
+/* Lớp nền màn đêm trùm lên background cũ */
+#night-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(135deg, #091221 0%, #15243b 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Vòm bóng đèn (Nửa vòng tròn trên cùng) */
+#night-lamp {
+    position: fixed;
+    top: -50px; left: 50%;
+    transform: translateX(-50%);
+    width: 250px; height: 100px;
+    background: radial-gradient(ellipse at bottom, #fffde7 0%, #fbc02d 50%, transparent 100%);
+    border-radius: 50%;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    box-shadow: 0 20px 50px rgba(251, 192, 45, 0.4);
+    pointer-events: none;
+}
+
+/* Chùm tia sáng chiếu xuống khung chat */
+#night-beam {
+    position: fixed;
+    top: 50px; left: 50%;
+    transform: translateX(-50%);
+    width: 100vw; height: 100vh;
+    background: linear-gradient(to bottom, rgba(255, 249, 196, 0.25) 0%, rgba(255, 249, 196, 0.05) 60%, transparent 100%);
+    clip-path: polygon(38% 0, 62% 0, 85% 100%, 15% 100%);
+    z-index: 0; /* Nằm sau khung chat */
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+/* Hiệu ứng đom đóm */
+#fireflies-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+.firefly {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #fffac1;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px #fde047;
+    transition: transform 2.5s cubic-bezier(0.4, 0, 0.2, 1); /* Bay mượt */
+    animation: flicker 1.5s infinite alternate;
+}
+@keyframes flicker {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* =========================================
+   THAY ĐỔI TRẠNG THÁI KHI BẬT DARK MODE
+========================================= */
+body.dark-theme #night-overlay,
+body.dark-theme #night-lamp,
+body.dark-theme #night-beam {
+    opacity: 1;
+}
+
+/* Đổi màu nút Toggle thành Mặt Trăng */
+body.dark-theme #theme-toggle {
+    background: #1e293b;
+    color: #cbd5e1;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Nhân vật AI phát sáng (Glow effect) */
+body.dark-theme #ai-character {
+    filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.6));
+    transition: filter 1s ease;
+}
+
+/* Tối màu khung chat & Đổ bóng viền */
+body.dark-theme #chatbox {
+    background: rgba(20, 30, 48, 0.85);
+    border: 1px solid #334155;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 2; /* Nổi lên trên tia sáng */
+}
+body.dark-theme #chatbox h3, body.dark-theme #status {
+    color: #fde047 !important; /* Ánh vàng mờ */
+}
+
+/* Tối màu khu vực tin nhắn */
+body.dark-theme #messages {
+    background: rgba(15, 23, 42, 0.6);
+}
+body.dark-theme .msg.user {
+    background: #1e3a8a; /* Xanh ngọc sẫm */
+    color: #e0f2fe;
+}
+body.dark-theme .msg.bot {
+    background: #334155; /* Xám sẫm */
+    color: #f8fafc;
+}
+
+/* Input & Thanh Sidebar ban đêm */
+body.dark-theme #input {
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid #475569;
+}
+body.dark-theme #sidebar {
+    background: rgba(15, 23, 42, 0.95);
+    border-right: 1px solid #334155;
+    box-shadow: 8px 0 25px rgba(0,0,0,0.7);
+}
+body.dark-theme .menu-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+}
+body.dark-theme .menu-btn:hover {
+    background: #334155;
+    color: #fde047;
+    border-color: #fde047;
+}
+body.dark-theme .sidebar-menu h4 {
+    color: #fde047 !important;
+}
+/* =========================================
+   GIAO DIỆN API (CHẾ ĐỘ BAN ĐÊM)
+========================================= */
+body.dark-theme .api-desc { color: #2eb458; }
+body.dark-theme .api-title { 
+    color: #fd474d; 
+    border-bottom-color: #2b64b5; 
+}
+body.dark-theme .api-code-block {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+}
+/* Tô màu Code (Tối) */
+body.dark-theme .api-keyword { color: #c678dd; } /* Tím nhạt */
+body.dark-theme .api-string { color: #98c379; } /* Xanh lá */
+body.dark-theme .api-comment { color: #6a6e78; } /* Xám */
+body.dark-theme .api-func { color: #61afef; } /* Xanh dương */
+
+
+/* =========================================
+   GIAO DIỆN GIỚI THIỆU (CHẾ ĐỘ BAN ĐÊM)
+========================================= */
+body.dark-theme .about-highlight {
+    /* Dải 4 màu ban đêm: Vàng sáng -> Cam -> Hồng Neon -> Tím */
+    background: linear-gradient(180deg, #fde047, #f59e0b, #ec4899, #8b5cf6);
+    background-size: 100% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(253, 224, 71, 0.4);
+}
+
+body.dark-theme .about-text {
+    color: #cbd5e1;
+}
+
+body.dark-theme .about-class {
+    color: #fde047; /* Sáng bừng trong đêm */
+}
+
+body.dark-theme .about-footer {
+    color: #64748b;
+    border-top-color: #334155;
+}

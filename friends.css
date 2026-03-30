@@ -1,0 +1,81 @@
+/* ==========================================
+   [File: friends.css] - GIAO DIỆN MẠNG XÃ HỘI
+========================================== */
+
+/* Khung Popup siêu hiện đại (Kính mờ) */
+.fr-modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Các trường nhập liệu (Form) mềm mại */
+.fr-input {
+    width: 100%; padding: 14px 18px; margin-bottom: 15px;
+    border: 2px solid #eef0f5; border-radius: 12px;
+    background: #f8fafc; color: #333; font-size: 14px;
+    transition: all 0.3s ease; outline: none; box-sizing: border-box;
+}
+.fr-input:focus { border-color: #a18cd1; background: #fff; box-shadow: 0 0 0 4px rgba(161, 140, 209, 0.1); }
+
+/* Nút bấm Gradient */
+.fr-btn {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    color: white; border: none; border-radius: 12px;
+    font-weight: 800; font-size: 15px; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.fr-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(161, 140, 209, 0.4); }
+
+/* Thẻ thông tin người dùng (User Card) */
+.fr-card {
+    display: flex; align-items: center; padding: 16px;
+    background: #ffffff; border-radius: 16px; margin-bottom: 12px;
+    border: 1px solid #f0f0f0; transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.fr-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-color: #fbc2eb; }
+
+/* Avatar sắc màu */
+.fr-avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0; margin-right: 15px;
+    border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Thông tin Text */
+.fr-info { flex: 1; overflow: hidden; }
+.fr-info h4 { margin: 0 0 4px 0; color: #2d3436; font-size: 16px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.fr-info p { margin: 0; color: #636e72; font-size: 12px; font-weight: 600; }
+
+/* Các nút thao tác kết bạn */
+.fr-action-btn {
+    padding: 8px 16px; border: none; border-radius: 20px;
+    font-weight: 700; cursor: pointer; transition: 0.3s;
+    font-size: 12px; display: flex; align-items: center; gap: 6px;
+}
+.fr-action-btn i { font-size: 14px; }
+.btn-add { background: #e3f2fd; color: #1976d2; }
+.btn-add:hover { background: #1976d2; color: #fff; }
+.btn-pending { background: #fff3e0; color: #f57c00; cursor: default; }
+.btn-friend { background: #e8f5e9; color: #388e3c; cursor: default; }
+
+/* Header & Icon */
+.fr-header-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; cursor: pointer; transition: 0.2s;
+    background: #f8fafc; color: #636e72; border: 1px solid #eee;
+}
+.fr-header-icon:hover { background: #a18cd1; color: white; border-color: #a18cd1; }
+.fr-close:hover { background: #ff7675; border-color: #ff7675; color: white; }
+
+/* Ghi nhớ đăng nhập */
+.fr-checkbox-wrapper { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; font-size: 13px; color: #636e72; cursor: pointer;}
